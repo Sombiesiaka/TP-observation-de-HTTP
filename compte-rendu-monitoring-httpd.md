@@ -18,10 +18,9 @@ L'objectif de ce TP est d'observer les échanges HTTP à deux niveaux :
 ##  Étape 1 — Une requête simple
 
 | Élément à relever | Valeur observée |
-|---|---|
-| Méthode | GET |
-| URL complète | 
-http://localhost/tp-observer-http/formulaire.php |
+|-------------------|-----------------|
+| Méthode |  GET |
+| URL complète | http://localhost/tp-observer-http/formulaire.php |
 | Code de statut | 200 OK |
 | Version HTTP | HTTP/1.1 |
 | Host | localhost |
@@ -80,7 +79,7 @@ temps de chargement complet : 33,38 s
 
 ![Filtre](image-1.png)
 
-## 3.2 Lecture des couches 
+## 3.2 Lecture des couches
 
 
 | Couche | Ligne dans Wireshark | Information relevée (paquet 4) |
@@ -93,10 +92,14 @@ temps de chargement complet : 33,38 s
 
 ## 3.3 Connexion TCP (étape 5)
 
+ les trois paquets de la poignée de main TCP
+
 ![poignée de main TCP](image-2.png)
 
+ les paquets [FIN, ACK]
 ![Après la reponse](image-3.png)
 
+Dessin du dialogue client-serveur
 ![dialogue client-serveur](image-4.png)
 
 
@@ -111,38 +114,26 @@ temps de chargement complet : 33,38 s
 
 ## 3.6 DNS (étape 8)
 
-Capture sur le Wi-Fi pendant `nslookup www.wikipedia.org` :
+Capture pendant  `nslookup www.wikipedia.org`  :
 
 - requête `Standard query 0x0002 A www.wikipedia.org` envoyée au résolveur (la box) ;
 - réponse : `CNAME dyna.wikimedia.org`, `A 185.15.59.224` ;
 - requête `AAAA` aussi, réponse `2a02:ec80:300:ed1a::1`.
 
-C'est ce qu'affiche `nslookup` (alias `www.wikipedia.org`, nom `dyna.wikimedia.org`, deux adresses).
+C'est ce qu'affiche `nslookup` (alias `www.wikipedia.org`, nom `dyna.wikimedia.org`, deux adresses : 2a02:ec80:300:ed1a::1
+          185.15.59.224).
 
-## 3.7 HTTPS (étape 9)## 3.6 DNS (étape 8)
+les deux affiche les memes resultats
 
-Capture sur le Wi-Fi pendant `nslookup www.wikipedia.org` :
 
-- requête `Standard query 0x0002 A www.wikipedia.org` envoyée au résolveur (la box) ;
-- réponse : `CNAME dyna.wikimedia.org`, `A 185.15.59.224` ;
-- requête `AAAA` aussi, réponse `2a02:ec80:300:ed1a::1`.
-
-C'est ce qu'affiche `nslookup` (alias `www.wikipedia.org`, nom `dyna.wikimedia.org`, deux adresses).
 
 ## 3.7 HTTPS (étape 9)
 
-Capture de `curl https://fr.wikipedia.org` (même fichier) :
+Capture de `curl https://fr.wikipedia.org`  :
 
-- **Client Hello** : extension *server_name* = `fr.wikipedia.org` (SNI) : le nom du site reste visible ;
+- **Client Hello** : extension *server_name* = `fr.wikipedia.org`   ;
 - ensuite *Server Hello*, puis uniquement des paquets **Application Data** (TLS 1.3) : on ne voit ni l'URL complète, ni les en-têtes, ni le contenu ;
 - restent visibles : adresses IP (192.168.1.20 → 185.15.59.224), port 443, volume et rythme des échanges.
-
-Capture de `curl https://fr.wikipedia.org` (même fichier) :
-
-- **Client Hello** : extension *server_name* = `fr.wikipedia.org` (SNI) : le nom du site reste visible ;
-- ensuite *Server Hello*, puis uniquement des paquets **Application Data** (TLS 1.3) : on ne voit ni l'URL complète, ni les en-têtes, ni le contenu ;
-- restent visibles : adresses IP (192.168.1.20 → 185.15.59.224), port 443, volume et rythme des échanges.
-
 
 
 # 4. Questions
